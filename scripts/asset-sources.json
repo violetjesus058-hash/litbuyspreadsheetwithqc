@@ -1,0 +1,36 @@
+[
+  {
+    "file": "/images/catalog-hoodie.webp",
+    "id": "kb-7576586117-style-1-356a192b",
+    "name": "Layering Hoodie",
+    "source": "https://si.geilicdn.com/open1848188377-1848188377-2d47000001913c973d8f0a22d234_800_800.jpg",
+    "sourceProductId": "7576586117",
+    "linkTargetId": "7873982673",
+    "role": "Catalog illustration for category navigation, not warehouse QC or a claim about a current purchase listing",
+    "checkedAt": "2026-12-04",
+    "size": [
+      800,
+      800
+    ]
+  },
+  {
+    "file": "/images/catalog-tee.webp",
+    "id": "kb-7543327113-style-1-356a192b",
+    "name": "Essential Short-Sleeve Shirt",
+    "source": "https://si.geilicdn.com/open1624782517-1624782517-7e39000001958a74d30a0aa08290_800_800.jpg",
+    "sourceProductId": "7543327113",
+    "linkTargetId": "7884523008",
+    "role": "Catalog illustration for category navigation, not warehouse QC or a claim about a current purchase listing",
+    "checkedAt": "2026-12-04",
+    "size": [
+      800,
+      800
+    ]
+  },
+  {
+    "file": "/images/case-mark.png",
+    "source": "Original generated order-field-notes symbol, 2026-12-04",
+    "generationPath": "/manus-storage/public/async-images/t3pSN6yixT9k6OUNIw8RZb/image-1.webp",
+    "role": "Independent site identity and favicon source"
+  }
+]

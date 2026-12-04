@@ -1,3 +1,7 @@
-import DefaultTheme from 'vitepress/theme'
-import './custom.css'
-export default DefaultTheme
+import Layout from './Layout.vue';
+import CaseDesk from './CaseDesk.vue';
+import './custom.css';
+export default {
+  Layout,
+  enhanceApp({ app }) { app.component('CaseDesk', CaseDesk); },
+};
