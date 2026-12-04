@@ -8,7 +8,18 @@ import Icon from './Icon.vue';
   <main id="main-content">
     <section class="hero"><div class="hero-inner section-wrap">
       <div class="hero-copy"><span class="eyebrow">INDEPENDENT FINDS & ORDER FIELD NOTES / 2027</span><h1>Litbuy Spreadsheet<br>with <span>QC.</span></h1><p class="hero-tagline">Find the issue.<br>Ask the right question.</p><p class="hero-description">Wrong size, unclear photos or a parcel that has gone quiet? Start with the order stage and the evidence—not a guess.</p><div class="hero-actions"><a class="button cyan" href="#case-desk">Open the case desk <Icon name="arrow" /></a><a class="text-link light" :href="catalog({}, 'hero')" target="_blank" :rel="productRel">Explore Litbuy finds <Icon name="external" /></a></div></div>
-      <div class="hero-index"><div class="index-heading"><span class="eyebrow">THE ISSUE INDEX</span><Icon name="search" /></div><a v-for="item in issues" :key="item.key" :href="item.guide"><span class="index-number">{{ item.number }}</span><div><h2>{{ item.short }}</h2><p>{{ item.key === 'size' ? 'Compare the option, label and fit.' : item.key === 'missing' ? 'Reconcile quantities and included parts.' : item.key === 'qc' ? 'Ask for the evidence you actually need.' : 'Identify the last confirmed stage.' }}</p></div><Icon name="arrow" /></a><p class="index-note">GUIDANCE, NOT OFFICIAL SUPPORT.<br>No order access. No refund promises.</p></div>
+      <div class="hero-index">
+        <div class="index-heading"><span class="eyebrow">QUICK HELP / CHOOSE A TOPIC</span><Icon name="search" /></div>
+        <div class="issue-index-cards">
+          <a v-for="item in issues" :key="item.key" :href="item.guide">
+            <div class="topic-card-heading"><Icon :name="item.icon" /><span class="index-number">{{ item.number }}</span></div>
+            <h2>{{ item.short }}</h2>
+            <p>{{ item.key === 'size' ? 'Compare the option, label and fit.' : item.key === 'missing' ? 'Check quantities and included parts.' : item.key === 'qc' ? 'Ask for the evidence you need.' : 'Find the last confirmed stage.' }}</p>
+            <span class="topic-card-link">Read the guide <Icon name="arrow" /></span>
+          </a>
+        </div>
+        <p class="index-note">Independent guidance. No account access or refund promises.</p>
+      </div>
     </div></section>
     <section class="quick-routes section-wrap" aria-label="Product catalog shortcuts"><span class="eyebrow">STILL BUILDING A SHORTLIST?</span><a :href="catalog({category:'tees',price:'under-20'}, 'shortcut')" target="_blank" :rel="productRel">Tees under $20 <Icon name="external" /></a><a :href="catalog({category:'hoodies',price:'under-30'}, 'shortcut')" target="_blank" :rel="productRel">Hoodies under $30 <Icon name="external" /></a><a :href="catalog({category:'sneakers'}, 'shortcut')" target="_blank" :rel="productRel">Sneaker finds <Icon name="external" /></a></section>
     <section id="case-desk" class="desk-section section-wrap"><div class="section-heading"><div><span class="eyebrow">THE CASE DESK</span><h2>Start with what<br>you can confirm.</h2></div><p>Choose the issue and stage. Get a focused evidence list, practical next-step questions and a message template to adapt privately.</p></div><CaseDesk /></section>

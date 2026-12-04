@@ -47,13 +47,10 @@ import Icon from './Icon.vue';
 
       <div class="directory-footer-disclosures">
         <div>
-          <p><strong>Who runs this site?</strong> Litbuy Spreadsheet with QC is an independent navigation and order-guidance project. We organize catalog routes and practical field notes to help you ask clear, evidence-based questions. Our guides are general information, not a product test or a guarantee.</p>
-          <p><strong>Independence.</strong> This site is not owned, operated or endorsed by Litbuy, Taobao, Weidian, 1688 or any brand shown. Brand names are catalog navigation labels only; they do not establish authorization, affiliation or authenticity.</p>
+          <p><strong>Independent guide.</strong> Not affiliated with Litbuy, sellers or brands. We provide product navigation and general guidance—not sales or official order support. <a class="disclosure-link" href="/about">About this site <span aria-hidden="true">→</span></a></p>
         </div>
         <div>
-          <p><strong>Not a store.</strong> We do not sell products, hold inventory, process payments, place orders, take warehouse QC photos, arrange shipping or approve refunds. Purchases are made by you through third parties, under their current terms.</p>
-          <p><strong>Referral disclosure.</strong> Product catalog links carry attribution and may provide a benefit to this site. No specific commission, signup reward, coupon or discount is promised. Review any offer’s actual terms at the destination.</p>
-          <p><strong>External content.</strong> Listings, prices, stock, images and policies can change. We do not control third-party content or guarantee its accuracy, legality or quality. Verify the exact product and available QC before purchasing. Community discussions are not official agent support.</p>
+          <p><strong>Links & community.</strong> Catalog links may provide a referral benefit. Check current listings, QC and terms before buying. Discord is for discussion, not account action.</p>
         </div>
       </div>
 

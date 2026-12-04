@@ -209,8 +209,14 @@ for route in ROUTES:
     assert len(brands) == len(set(brands)), (route, 'duplicate brand')
     assert "arc'teryx" in brands and 'stüssy' in brands, (route, 'special-character brand')
     assert 'brand=arc%27teryx' in footers[0], (route, 'apostrophe encoding')
-    for disclosure in ['Who runs this site?', 'Independence.', 'Not a store.', 'Referral disclosure.', 'External content.']:
+    for disclosure in ['Independent guide.', 'Links &amp; community.', 'not sales or official order support', 'may provide a referral benefit', 'not account action']:
         assert disclosure in footers[0], (route, 'missing disclosure', disclosure)
+    disclosure_match = re.search(r'<div class="directory-footer-disclosures">(.*?)</div>\s*</div>', footers[0], re.S)
+    assert disclosure_match is not None, (route, 'disclosure section missing')
+    block = disclosure_match.group(1)
+    assert block.count('<p>') == 2, (route, 'two concise disclosure paragraphs')
+    assert len(re.sub(r'<[^>]+>', ' ', block).split()) <= 75, (route, 'disclosure too long')
+    assert 'href="/about"' in block, (route, 'full explanation link')
     assert not re.search(r'Sign up|working links|no dead links|updated daily|six months|6 months', footers[0], re.I), (route, 'unsupported footer claim')
 print('Shared reference footer: 7 routes, 10 categories, 24 brands, encoded filters and disclosures: PASS')
 
@@ -218,6 +224,7 @@ home = (DIST / 'index.html').read_text()
 markers = ['class="hero"', 'class="quick-routes', 'id="case-desk"', 'id="field-notes"', 'id="how-it-works"', 'class="prevention', 'id="community"', 'id="faq"']
 assert [home.index(x) for x in markers] == sorted(home.index(x) for x in markers), 'homepage order'
 assert home.count('class="process-number"') == home.count('class="index-number"') == 4
+assert 'class="issue-index-cards"' in home and home.count('class="topic-card-heading"') == 4
 assert home.count('class="case-tool"') == 1
 assert route_file('/order-issues').read_text().count('class="case-tool"') == 1
 for route in ['/', '/order-issues']:
